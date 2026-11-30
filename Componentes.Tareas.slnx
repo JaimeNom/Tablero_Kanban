@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../AppTablero/AppTablero.csproj" />
+  <Project Path="Componentes.Tareas.csproj" />
+</Solution>

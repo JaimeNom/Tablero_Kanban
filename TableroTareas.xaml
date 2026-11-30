@@ -1,0 +1,55 @@
+﻿<UserControl x:Class="Componentes.Tareas.TableroTareas"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Componentes.Tareas">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Padding="4">
+        <ItemsControl x:Name="ItemsColumnas">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type local:ColumnaTablero}">
+                    <Border MinWidth="270" Margin="6" Background="#F8FAFC"
+                            BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" Background="#E2E8F0" CornerRadius="10,10,0,0" Padding="10,9">
+                                <DockPanel>
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="8,0,0,0">
+                                        <Button Content="✎" Width="24" Height="24" Margin="0,0,4,0"
+                                                Background="White" Foreground="#334155" BorderBrush="#CBD5E1" BorderThickness="1"
+                                                Cursor="Hand" ToolTip="Editar nombre o color de columna"
+                                                Tag="{Binding}" Click="BtnEditarColumna_Click" />
+                                        <Button Content="🗑" Width="24" Height="24"
+                                                Background="#FEE2E2" Foreground="#B91C1C" BorderThickness="0"
+                                                Cursor="Hand" ToolTip="Eliminar columna"
+                                                Tag="{Binding}" Click="BtnEliminarColumna_Click" />
+                                    </StackPanel>
+
+                                    <Border DockPanel.Dock="Right" HorizontalAlignment="Right"
+                                            Background="White" CornerRadius="10" Padding="8,2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding CantidadVisible}" FontWeight="Bold" FontSize="11" Foreground="#334155" />
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="10" Height="10" Fill="{Binding ColorAcento}" Margin="0,0,8,0" />
+                                        <TextBlock Text="{Binding Nombre}" FontWeight="Bold" FontSize="14"
+                                                   Foreground="#0F172A" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4"
+                                          AllowDrop="True" DragOver="Columna_DragOver" Drop="Columna_Drop"
+                                          Tag="{Binding}">
+                                <ContentPresenter Content="{Binding PanelTarjetas}" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>
